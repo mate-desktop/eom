@@ -629,6 +629,9 @@ scroll_to (EomScrollView *view, int x, int y, gboolean change_adjustments)
 	g_signal_handlers_unblock_matched (
 		priv->vadj, G_SIGNAL_MATCH_DATA,
 		0, 0, NULL, NULL, view);
+
+	/* Refresh the scroll thumbs even when adjustment_changed_cb is blocked. */
+	gtk_widget_queue_resize (GTK_WIDGET (view));
 }
 
 /* Scrolls the image view by the specified offsets.  Notifies the adjustments
